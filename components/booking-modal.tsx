@@ -27,7 +27,7 @@ export default function BookingModal({ plan, onClose }: BookingModalProps) {
     }
 
     const planName = planNames[plan || "session"]
-    const message = `Hola Dark Frame Motors! Quisiera reservar el plan *${planName}* para la fecha ${selectedDate}. Mi nombre es ${name} y mi email es ${email}. Gracias!`
+    const message = `Hola DarkFrame Motors! Quisiera reservar el plan *${planName}* para la fecha ${selectedDate}. Mi nombre es ${name} y mi email es ${email}. Gracias!`
 
     const whatsappLink = `https://wa.me/573001234567?text=${encodeURIComponent(message)}`
     window.open(whatsappLink, "_blank")

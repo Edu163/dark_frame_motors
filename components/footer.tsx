@@ -13,7 +13,7 @@ export default function Footer() {
             <div className="inline-flex items-center">
               <Image
                 src="/header-image.png"
-                alt="Dark Frame Motors"
+                alt="DarkFrame Motors"
                 width={460}
                 height={115}
                 className="h-16 md:h-20 w-auto object-contain"
@@ -69,7 +69,7 @@ export default function Footer() {
         {/* Divider */}
         <div className="border-t border-border pt-8">
           <p className="text-xs text-muted-foreground text-center tracking-widest">
-            © 2025 DARK FRAME MOTORS. TODOS LOS DERECHOS RESERVADOS.
+            © 2025 DARKFRAME MOTORS. TODOS LOS DERECHOS RESERVADOS.
           </p>
         </div>
       </div>

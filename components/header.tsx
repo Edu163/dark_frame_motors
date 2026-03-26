@@ -1,76 +1,79 @@
-"use client"
+"use client";
 
-import { Menu, X } from "lucide-react"
-import { useState } from "react"
-import { useRouter, usePathname } from "next/navigation"
-import Image from "next/image"
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
+import { useRouter, usePathname } from "next/navigation";
+import Image from "next/image";
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false)
-  const router = useRouter()
-  const pathname = usePathname()
+  const [isOpen, setIsOpen] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
 
   const handleGalleryClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault()
-    
+    e.preventDefault();
+
     // Si estamos en la home, hacer scroll suave
     if (pathname === "/") {
-      const section = document.getElementById("galeria")
+      const section = document.getElementById("galeria");
       if (section) {
-        section.scrollIntoView({ behavior: "smooth" })
+        section.scrollIntoView({ behavior: "smooth" });
       }
     } else {
       // Si estamos en otra página, redirigir a home con hash
-      router.push("/#galeria")
+      router.push("/#galeria");
     }
-    
+
     // Cerrar menú móvil
-    setIsOpen(false)
-  }
+    setIsOpen(false);
+  };
 
   const handleReservarClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault()
-    
+    e.preventDefault();
+
     // Si estamos en la home, hacer scroll suave
     if (pathname === "/") {
-      const section = document.getElementById("reservar")
+      const section = document.getElementById("reservar");
       if (section) {
-        section.scrollIntoView({ behavior: "smooth" })
+        section.scrollIntoView({ behavior: "smooth" });
       }
     } else {
       // Si estamos en otra página, redirigir a home con hash
-      router.push("/#reservar")
+      router.push("/#reservar");
     }
-    
+
     // Cerrar menú móvil
-    setIsOpen(false)
-  }
+    setIsOpen(false);
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur">
       <div className="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
-        <a href="/" className="flex-1 cursor-pointer group inline-flex items-center">
+        <a
+          href="/"
+          className="flex-1 cursor-pointer group inline-flex items-center"
+        >
           <Image
             src="/header-image.png"
             alt="DarkFrame Motors"
-            width={400}
-            height={100}
-            className="h-14 md:h-16 w-auto object-contain transition group-hover:opacity-80"
+            width={500}
+            height={120}
+            className="h-20 md:h-24 w-auto object-contain transition group-hover:opacity-80"
             priority
           />
         </a>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-12">
-          <a 
-            href="/#galeria" 
+          <a
+            href="/#galeria"
             onClick={handleGalleryClick}
             className="text-sm font-semibold hover:text-accent transition"
           >
             GALERÍA
           </a>
-          <a 
-            href="/#reservar" 
+          <a
+            href="/#reservar"
             onClick={handleReservarClick}
             className="text-sm font-semibold hover:text-accent transition"
           >
@@ -90,15 +93,15 @@ export default function Header() {
       {isOpen && (
         <nav className="md:hidden bg-card border-t border-border">
           <div className="px-6 py-4 space-y-4 flex flex-col">
-            <a 
-              href="/#galeria" 
+            <a
+              href="/#galeria"
               onClick={handleGalleryClick}
               className="text-sm font-semibold"
             >
               GALERÍA
             </a>
-            <a 
-              href="/#reservar" 
+            <a
+              href="/#reservar"
               onClick={handleReservarClick}
               className="text-sm font-semibold"
             >
@@ -111,5 +114,5 @@ export default function Header() {
         </nav>
       )}
     </header>
-  )
+  );
 }
